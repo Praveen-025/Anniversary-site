@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>1 Year Anniversary</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Great Vibes', cursive;
+      background: linear-gradient(135deg, #ffc0cb, #ffe6f0);
+      height: 100vh;
+      overflow-x: hidden;
+    }
+    .centered {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .letter-animated {
+      font-size: 2.5rem;
+      color: #ff1493;
+    }
+    .word-animated span {
+      opacity: 0;
+      animation: fadeInWord 2s forwards;
+      display: inline-block;
+    }
+    .word-animated span:nth-child(1) { animation-delay: 0s; }
+    .word-animated span:nth-child(2) { animation-delay: 0.4s; }
+    .word-animated span:nth-child(3) { animation-delay: 0.8s; }
+    .word-animated span:nth-child(4) { animation-delay: 1.2s; }
+    .word-animated span:nth-child(5) { animation-delay: 1.6s; }
+
+    @keyframes fadeInWord {
+      to { opacity: 1; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .heartbeat-button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background: linear-gradient(145deg, #ff80b5, #ffa3cf);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      animation: heartbeat 1.2s infinite;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 140, 200, 0.6);
+    }
+    .heart-icon {
+      font-size: 3rem;
+      color: red;
+      animation: heartbeat 1.5s infinite;
+      margin-top: 30px;
+    }
+    #gameCanvas {
+      display: none;
+      background: transparent;
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 400px;
+      margin: 0 auto;
+      border: 4px solid #ffb6c1;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+    }
+    #joystickContainer {
+      position: relative;
+      margin: 20px auto 0 auto;
+      width: 120px;
+      height: 120px;
+      background: rgba(255, 192, 203, 0.6);
+      border: 4px solid #ff69b4;
+      border-radius: 50%;
+      touch-action: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #joystick {
+      width: 60px;
+      height: 60px;
+      background: #ff69b4;
+      border-radius: 50%;
+      position: relative;
+    }
+    #progressContainer {
+      display: none;
+      background: #fff0f5;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 10px rgba(255,105,180,0.3);
+      justify-content: center;
+    }
+    .heartFill {
+      font-size: 1.8rem;
+      color: red;
+    }
+    .small-note {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #d63384;
+      font-style: italic;
+    }
+    #scoreBoard {
+      font-size: 1.5rem;
+      color: #e60073;
+      margin: 15px 0;
+    }
+    #feedbackMessage {
+      font-size: 1.2rem;
+      color: #b30059;
+      height: 30px;
+      transition: all 0.3s ease-in-out;
+      text-align: center;
+    }
+
+    /* Gallery Styles */
+    #gallerySection {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .photo-card {
+      border: 4px solid #ff99cc;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.4);
+      overflow: hidden;
+      min-width: 200px;
+      background: #fff0f5 url('https://www.transparenttextures.com/patterns/hearts.png');
+      background-blend-mode: soft-light;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    #loveLetter {
+      display: none;
+      padding: 30px;
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff0f6;
+      border: 2px dashed #ff69b4;
+      border-radius: 20px;
+      font-family: cursive;
+      color: #d63384;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(255,105,180,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="centered" id="intro">
+    <div class="letter-animated word-animated">
+      <span>Click</span> <span>here</span> <span>babe</span>
+    </div>
+    <button class="heartbeat-button" onclick="startJourney()">❤️ Click Me ❤️</button>
+    <div class="heart-icon">❤️</div>
+  </div>
+
+  <div class="centered" id="message" style="display:none;">
+    <div class="letter-animated word-animated">
+      <span>Let's</span> <span>watch</span> <span>our</span> <span>1</span> <span>year</span> <span>journey</span> <span>together</span>
+    </div>
+    <div id="gameCompleteNote" class="small-note" style="display: none;">You completed the game! ❤️</div>
+    <button class="heartbeat-button" id="gameButton" onclick="startGame()">Catch my love to unlock</button>
+  </div>
+
+  <div id="scoreBoard" style="text-align:center; display:none;">
+    Hearts Caught: <span id="score">0</span> / 11
+  </div>
+  <div id="feedbackMessage"></div>
+  <canvas id="gameCanvas"></canvas>
+
+  <div style="text-align:center;">
+    <div id="joystickContainer">
+      <div id="joystick"></div>
+    </div>
+    <div id="progressContainer">
+      <span>Progress:</span>
+      <div id="progress"></div>
+    </div>
+  </div>
+
+  <!-- Scrollable Gallery Section -->
+  <div id="gallerySection">
+    <h2 style="color: #e91e63; font-family: 'Great Vibes', cursive; font-size: 2.5rem;">Our Memories Together ❤️</h2>
+    <div style="display: flex; overflow-x: auto; gap: 20px; padding: 20px 0; max-width: 95vw;">
+      <div class="photo-card"><img src="photo1.jpg" alt="Memory 1" /></div>
+      <div class="photo-card"><img src="photo2.jpg" alt="Memory 2" /></div>
+      <div class="photo-card"><img src="photo3.jpg" alt="Memory 3" /></div>
+      <div class="photo-card"><img src="photo4.jpg" alt="Memory 4" /></div>
+      <div class="photo-card"><img src="photo5.jpg" alt="Memory 5" /></div>
+    </div>
+    <button class="heartbeat-button" onclick="showLoveLetter()">💌 Read This Letter 💌</button>
+  </div>
+
+  <!-- Love Letter Section -->
+  <div id="loveLetter">
+    <h3 style="font-size: 2rem;">My Love Letter to You 💖</h3>
+    <p style="font-size: 1.3rem; line-height: 1.6;">
+      From that very first day till now, every moment with you has been magic.✨<br>
+      Your smile, your voice, your love — it's everything to me. 💕<br>
+      I never knew love could feel this deep, this real.<br>
+      You're not just my partner, you're my heart, my home. 🏡❤️<br>
+      Happy 1 Year Anniversary, my love. Here's to forever. 💍🌹
+    </p>
+  </div>
+
+  <!-- 🔊 Sound Effects -->
+  <audio id="popSound" src="pop.mp3" preload="auto"></audio>
+  <audio id="sadSound" src="sad.mp3" preload="auto"></audio>
+
+  <script>
+    let canvas = document.getElementById("gameCanvas");
+    let ctx = canvas.getContext("2d");
+    canvas.width = 600;
+    canvas.height = 400;
+
+    let paddle = {
+      x: canvas.width / 2 - 60,
+      y: canvas.height - 30,
+      width: 120,
+      height: 20,
+      dx: 0
+    };
+
+    let heart = {
+      x: Math.random() * (canvas.width - 20),
+      y: -20,
+      width: 20,
+      height: 20,
+      dy: 4
+    };
+
+    let caught = 0;
+    const total = 11;
+    let progress = document.getElementById("progress");
+    let scoreDisplay = document.getElementById("score");
+    let scoreBoard = document.getElementById("scoreBoard");
+    let feedback = document.getElementById("feedbackMessage");
+    let popSound = document.getElementById("popSound");
+    let sadSound = document.getElementById("sadSound");
+
+    function drawPaddle() {
+      ctx.fillStyle = "#ff69b4";
+      ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+    }
+
+    function drawHeart() {
+      ctx.font = "20px Arial";
+      ctx.fillText("❤️", heart.x, heart.y);
+    }
+
+    function updateGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawPaddle();
+      drawHeart();
+
+      heart.y += heart.dy;
+      paddle.x += paddle.dx;
+
+      if (paddle.x < 0) paddle.x = 0;
+      if (paddle.x + paddle.width > canvas.width) paddle.x = canvas.width - paddle.width;
+
+      if (
+        heart.y + heart.height > paddle.y &&
+        heart.y < paddle.y + paddle.height &&
+        heart.x + heart.width > paddle.x &&
+        heart.x < paddle.x + paddle.width
+      ) {
+        caught++;
+        heart.y = -20;
+        heart.x = Math.random() * (canvas.width - 20);
+        progress.innerHTML += '❤️';
+        scoreDisplay.innerText = caught;
+        feedback.innerText = "You caught one! 😍";
+        popSound.play();
+        heart.dy = Math.min(6, heart.dy + 0.5);
+      } else if (heart.y > canvas.height) {
+        caught = Math.max(0, caught - 1);
+        heart.y = -20;
+        heart.x = Math.random() * (canvas.width - 20);
+        feedback.innerText = "Please catch my love 😢";
+        sadSound.play();
+        scoreDisplay.innerText = caught;
+        progress.innerHTML = "❤️".repeat(caught);
+        heart.dy = Math.max(2, heart.dy - 0.5);
+      }
+
+      if (caught >= total) {
+        endGame();
+        return;
+      }
+
+      requestAnimationFrame(updateGame);
+    }
+
+    function startJourney() {
+      document.getElementById("intro").style.display = "none";
+      document.getElementById("message").style.display = "flex";
+    }
+
+    function startGame() {
+      document.getElementById("message").style.display = "none";
+      canvas.style.display = "block";
+      document.getElementById("progressContainer").style.display = "flex";
+      document.getElementById("joystickContainer").style.display = "flex";
+      scoreBoard.style.display = "block";
+      feedback.innerText = "";
+      updateGame();
+    }
+
+    function endGame() {
+      canvas.style.display = "none";
+      document.getElementById("joystickContainer").style.display = "none";
+      document.getElementById("progressContainer").style.display = "none";
+      document.getElementById("message").style.display = "flex";
+      document.getElementById("gameCompleteNote").style.display = "block";
+      let gameBtn = document.getElementById("gameButton");
+      gameBtn.innerText = "Click to open";
+      gameBtn.setAttribute("onclick", "showGallery()");
+    }
+
+    function showGallery() {
+      document.getElementById("message").style.display = "none";
+      document.getElementById("gallerySection").style.display = "flex";
+    }
+
+    function showLoveLetter() {
+      document.getElementById("loveLetter").style.display = "block";
+    }
+
+    const joystick = document.getElementById("joystick");
+    const container = document.getElementById("joystickContainer");
+
+    let startX;
+    joystick.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+    joystick.addEventListener("touchmove", (e) => {
+      const moveX = e.touches[0].clientX - startX;
+      paddle.dx = moveX / 10;
+    });
+    joystick.addEventListener("touchend", () => {
+      paddle.dx = 0;
+    });
+  </script>
+</body>
+</html>
